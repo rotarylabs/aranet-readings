@@ -23,9 +23,11 @@
 }
 
 @mixin sub-heading {
-  font-size: 72%;
-  font-weight: normal;
-  opacity: .5;
+  font-size: 170%;
+  color: var(--header-color);
+  font-weight: bold;
+  letter-spacing: var(--heading-letter-spacing);
+  opacity: 0.8;
 }
 
 @mixin padding-offset($padding-left, $padding-right: $padding-left) {

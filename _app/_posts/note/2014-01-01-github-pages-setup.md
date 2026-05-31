@@ -1,8 +1,8 @@
 ---
 layout: post
-title: GitHub Pages Setup Guide
+title: IKEA Bloomington
 category: note
-tags: deployment
+tags: reading
 ---
 
 ## The Problem

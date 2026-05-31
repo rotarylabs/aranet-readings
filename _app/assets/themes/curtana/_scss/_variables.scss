@@ -17,8 +17,8 @@ $breakpoint-xs: 400px !default;
   --fontstack-serif: Georgia, serif;
   --fontstack-monospace: Menlo, Consolas, monospace;
   --fontstack-default: var(--fontstack-prefix) var(--fontstack-sans-serif);
-  --font-size-base: 1rem;
-  --font-size-factor: 1vw;
+  --font-size-base: 0.7rem;
+  --font-size-factor: 0.2vw;
   --font-size: 1.6vw;
   // TODO: Swtich to viewport width factor-based font size
   // --font-size: calc(var(--font-size-base) + var(--font-size-factor));
@@ -72,8 +72,15 @@ $breakpoint-xs: 400px !default;
   --text-color-light: hsl(var(--text-color-h), var(--text-color-s), calc(var(--text-color-l) / .9));
   --text-color-dark: hsl(var(--text-color-h), var(--text-color-s), calc(var(--text-color-l) * .9));
 
+  // Color - header color
+  --header-color-h: 318;
+  --header-color-s: 100%;
+  --header-color-l: 50%;
+  --header-color-hsl: var(--header-color-h), var(--header-color-s), var(--header-color-l);
+  --header-color: hsl(var(--header-color-hsl));
+
   // Color - link color
-  --link-color-h: 318;
+  --link-color-h: 200;
   --link-color-s: 100%;
   --link-color-l: 50%;
   --link-color-hsl: var(--link-color-h), var(--link-color-s), var(--link-color-l);
@@ -140,4 +147,13 @@ $breakpoint-xs: 400px !default;
   --code-color-90: hsla(var(--code-color-hsl), .9);
   --code-color-light: hsl(var(--code-color-h), var(--code-color-s), calc(var(--code-color-l) / .9));
   --code-color-dark: hsl(var(--code-color-h), var(--code-color-s), calc(var(--code-color-l) * .9));
+
+   // Color - CO2 color
+  --co2-color-g: green;
+  --co2-color-y: yellow;
+  --co2-color-r: red;
+
+  // Color - accent color
+  --accent-color-a: hsl(200, 100%, 50%);
+  --accent-color-b: hsl(198, 76%, 73%);
 }

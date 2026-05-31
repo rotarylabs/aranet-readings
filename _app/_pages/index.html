@@ -13,39 +13,41 @@ thumb_force_logo: true
   <header>
 
     <h1 class="image-title">
-      Almace Scaffolding
-      <img src="{{ amsf_user_assets }}/svg/amsf.svg">
+      Aranet-Around-Town
+      <img src="{{ amsf_user_assets }}/img/mask-handshake.jpg">
     </h1>
 
-    <h2 class="sub-title">A super-fast Jekyll framework fighting against the website obesity.</h2>
+    <h2 class="sub-title override-color">I take my Aranet4 with me around town and post the readings here.</h2>
 
-    <small>a.k.a. <b>AMSF</b>&#x30FB;ver. <b class="amsf-version">2.0.24</b>&#x30FB;view it on <a href="https://github.com/sparanoid/almace-scaffolding">GitHub</a></small>
+    <small>
+      by <b class="special">Rotary Labs</b>&#x30FB;
+      send me an <a href="mailto:rotarylabs@gmail.com">email</a>&#x30FB;
+      view it on <a href="https://github.com/rotarylabs/aranet-readings">GitHub</a>
+    </small>
   </header>
 
   <div class="page-content">
-    <h2>Getting Started</h2>
-    {% for post in site.tags.getting-started %}
-      {%- include themes/{{ site.amsf_theme }}/includes/page-item.html -%}
+
+    {% assign readings = site.data.readings %}
+    {% for r in readings %}
+
+    {% if r.high <= 600 %}
+      {% assign co2Class = "co2-low" %}
+    {% elsif r.high <= 1000 %}
+      {% assign co2Class = "co2-mid" %}
+    {% else %}
+      {% assign co2Class = "co2-high" %}
+    {% endif %}
+
+    <div class="readingEntry">
+      <div class="rPlace">{{ r.place }}</div>
+      <div>
+        <span class="rDate">{{ r.date }}</span>
+      </div>
+      <div class="{{ co2Class }}">{{ r.low }} — {{ r.high }}</div>
+      <div class="rNote">{{ r.note }}</div>
+    </div>
     {% endfor %}
 
-    <h2>Customization</h2>
-    {% for post in site.tags.customization %}
-      {%- include themes/{{ site.amsf_theme }}/includes/page-item.html -%}
-    {% endfor %}
-
-    <h2>Theme Curtana</h2>
-    {% for post in site.tags.curtana %}
-      {%- include themes/{{ site.amsf_theme }}/includes/page-item.html -%}
-    {% endfor %}
-
-    <h2>Deployment</h2>
-    {% for post in site.tags.deployment %}
-      {%- include themes/{{ site.amsf_theme }}/includes/page-item.html -%}
-    {% endfor %}
-
-    <h2>Miscellaneous</h2>
-    {% for post in site.tags.miscellaneous %}
-      {%- include themes/{{ site.amsf_theme }}/includes/page-item.html -%}
-    {% endfor %}
   </div>
 </article>
